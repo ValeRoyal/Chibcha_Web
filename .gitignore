@@ -1,0 +1,5 @@
+ChibchaWeb/node_modules/
+ChibchaWeb/dist/
+.idea/
+.env
+Backend_ChibchaWeb/target/

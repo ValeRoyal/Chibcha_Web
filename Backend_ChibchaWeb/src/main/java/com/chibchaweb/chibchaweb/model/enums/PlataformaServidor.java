@@ -1,5 +1,5 @@
 package com.chibchaweb.chibchaweb.model.enums;
 
 public enum PlataformaServidor {
-    WINDOWS, LINUX
+    WINDOWS, UNIX, LINUX
 }

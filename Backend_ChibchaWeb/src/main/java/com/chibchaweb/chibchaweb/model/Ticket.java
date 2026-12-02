@@ -28,6 +28,10 @@ public class Ticket {
     private String asunto;
 
     @Setter
+    @Column(name = "categoria", length = 40)
+    private String categoria;
+
+    @Setter
     @Column(name = "descripcion", nullable = false, columnDefinition = "TEXT")
     private String descripcion;
 
@@ -69,5 +73,18 @@ public class Ticket {
     private List<EntradaHistorialTicket> historial = new ArrayList<>();
 
     protected Ticket() {
+    }
+
+    public Ticket(String asunto, String descripcion, EstadoTicket estado,
+                  LocalDateTime fechaCreacion, LocalDateTime fechaActualizacion,
+                  NivelSoporte nivelSoporteActual, PrioridadTicket prioridad, Cliente cliente) {
+        this.asunto = asunto;
+        this.descripcion = descripcion;
+        this.estado = estado;
+        this.fechaCreacion = fechaCreacion;
+        this.fechaActualizacion = fechaActualizacion;
+        this.nivelSoporteActual = nivelSoporteActual;
+        this.prioridad = prioridad;
+        this.cliente = cliente;
     }
 }

@@ -44,4 +44,13 @@ public class EntradaHistorialTicket {
 
     protected EntradaHistorialTicket() {
     }
+
+    public EntradaHistorialTicket(Usuario autor, String contenido, LocalDateTime fechaCreacion,
+                                  TipoEntradaTicket tipoEntradaTicket, Ticket ticket) {
+        this.autor = autor;
+        this.contenido = contenido;
+        this.fechaCreacion = fechaCreacion;
+        this.tipoEntradaTicket = tipoEntradaTicket;
+        this.ticket = ticket;
+    }
 }

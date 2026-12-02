@@ -41,4 +41,13 @@ public class TokenRecuperacion {
 
     protected TokenRecuperacion() {
     }
+
+    public TokenRecuperacion(String token, LocalDateTime fechaCreacion,
+                             LocalDateTime fechaExpiracion, Usuario usuario) {
+        this.token = token;
+        this.fechaCreacion = fechaCreacion;
+        this.fechaExpiracion = fechaExpiracion;
+        this.usado = false;
+        this.usuario = usuario;
+    }
 }

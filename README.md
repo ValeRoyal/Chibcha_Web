@@ -1,81 +1,117 @@
-# ChibchaWeb
+﻿# ChibchaWEB
 
-Aplicación web para centralizar y gestionar las operaciones de **ChibchaWeb**, una empresa de servicios de alojamiento web y gestión de dominios.
+Aplicación académica para gestión de dominios, hosting, clientes, distribuidores y soporte. El proyecto usa Spring Boot, React, Vite y PostgreSQL. Las pantallas del HTML entregado se reunieron en una sola aplicación React con navegación por rol.
 
-## Descripción del proyecto
+## Alcance conectado
 
-ChibchaWeb es un sistema de información diseñado para centralizar los procesos administrativos y operativos de una empresa de hosting. La aplicación busca reemplazar los sistemas heredados de la organización mediante una plataforma web que permita gestionar clientes, empleados, distribuidores, dominios, servicios de hosting, pagos y solicitudes de soporte técnico.
+- **Cliente:** perfil, dominios, solicitudes de registro/transferencia, tarjetas, tickets, recibos e historial.
+- **Administrador de usuarios:** búsqueda, consulta, creación, edición, desactivación y asignación individual de rol a cuentas existentes sin rol.
+- **Analista de dominios:** consulta y detalle de solicitudes, aceptación/rechazo y vista previa del archivo XML.
+- **Distribuidor:** conteo administrado, categoría, tasa y cheques.
+- **Analista de distribuidores:** búsqueda, conteo, categoría, comisión porcentual y cheques.
+- **Soporte técnico:** cola de tickets, detalle, historial, prioridad, estado, comentarios y escalamiento a administración.
+- **Landing pública:** catálogo de servicios/planes y acceso al registro e inicio de sesión.
 
-El sistema contempla diferentes perfiles de usuario, cada uno con funcionalidades y permisos específicos, además de mecanismos de integración con servicios externos para el registro de dominios y el procesamiento de pagos.
+El registro de dominio genera una solicitud pendiente y un registro de dominio asociado al cliente; la decisión del analista actualiza el estado. Aún no existe conexión con un registrador real, proveedor de pagos ni envío real de cheques. La categoría del distribuidor es Básico hasta 100 dominios y Premium desde 101; las tasas son 10% y 15%. No se relacionan distribuidores con dominios, de acuerdo con la decisión del proyecto, por lo que el sistema presenta el conteo registrado y no calcula una liquidación desde recibos.
 
-## Objetivos
+## Control de acceso
 
-- Centralizar la información y las operaciones de la empresa.
-- Gestionar los clientes, empleados y distribuidores.
-- Administrar las solicitudes de registro y transferencia de dominios.
-- Gestionar los planes de hosting y sus respectivas configuraciones.
-- Automatizar los procesos de cobro y liquidación de comisiones.
-- Facilitar la atención y el seguimiento de solicitudes de soporte técnico.
-- Permitir la migración controlada de información desde los sistemas anteriores.
+No se usa Spring Security. El inicio de sesión guarda el UUID de la cuenta en una sesión HTTP. El interceptor obtiene el usuario de la sesión y comprueba que su entidad `Rol` tenga un `Permiso` para el módulo solicitado antes de ejecutar la operación. Los seis roles del modelo reciben permisos iniciales al iniciar la aplicación. El administrador demo tiene acceso a todos los módulos disponibles.
 
-## Módulos del sistema
+El bloqueo sigue el requerimiento no funcional vigente: tres intentos consecutivos fallidos y 15 minutos de bloqueo; un acceso correcto reinicia el contador. El contador se guarda en memoria y se reinicia si se detiene el backend. El token de recuperación se usa solo para restablecer contraseñas, vence en una hora y se invalida tras su uso.
 
-| Módulo | Descripción |
+## Datos de demostración
+
+Con `app.demo-data.enabled=true` (activado por defecto localmente), el backend crea roles, permisos y una cuenta de demostración para cada rol. También inserta ejemplos relacionados de dominios, solicitudes, tarjetas enmascaradas, recibos, pagos, tickets, historial y cheque. Se crea un token de recuperación usado y vencido para que la tabla tenga un registro sin dejar un token de acceso activo. El proceso reconoce sus datos demo y no los duplica en cada inicio.
+
+Todas las cuentas demo usan la contraseña `ChibchaDemo2026!`:
+
+| Rol | Correo |
 |---|---|
-| Control de acceso | Registro, autenticación y autorización de usuarios según sus roles. |
-| Gestión de clientes | Administración de perfiles, información personal y solicitudes de los clientes. |
-| Gestión de dominios y hosting | Registro y transferencia de dominios, selección de planes y administración de servicios de hosting. |
-| Gestión de distribuidores | Administración de distribuidores, consulta de dominios y clasificación comercial. |
-| Gestión de empleados | Registro y administración del personal interno y sus roles. |
-| Gestión de pagos y comisiones | Procesamiento de cobros, generación de comprobantes y liquidación de comisiones. |
-| Soporte técnico | Creación, asignación, seguimiento y escalamiento de tickets de soporte. |
-| Administración | Configuración de parámetros del negocio, usuarios, planes y niveles de servicio. |
+| Administrador (permisos de todos los módulos) | `admin.demo@chibchaweb.local` |
+| Cliente | `cliente.demo@chibchaweb.local` |
+| Distribuidor | `distribuidor.demo@chibchaweb.local` |
+| Analista de dominios | `analista.dominios.demo@chibchaweb.local` |
+| Analista de distribuidores | `analista.distribuidores.demo@chibchaweb.local` |
+| Soporte técnico | `soporte.demo@chibchaweb.local` |
 
-## Roles de usuario
+Los datos son ficticios y están destinados al entorno local. Para desactivar el sembrado automático, define `DEMO_DATA_ENABLED=false`.
 
-La aplicación contempla los siguientes perfiles:
+No se implementa una migración de datos ni se importan usuarios del sistema anterior. Hibernate actualiza la estructura necesaria de las tablas al arrancar; conserva las filas existentes. Una cuenta antigua sin `id_rol` puede recibir su rol individualmente desde el administrador. Si una cuenta tiene una contraseña BCrypt creada por la iteración anterior, el backend puede verificarla; las contraseñas nuevas y restablecidas usan PBKDF2. Para que una cuenta antigua pueda entrar, debe tener un rol asociado.
 
-- **Cliente:** administra su cuenta, contrata servicios de hosting, solicita registros o transferencias de dominios y reporta inconvenientes.
-- **Distribuidor:** consulta los dominios que administra, su categoría comercial y las comisiones correspondientes.
-- **Empleado de soporte técnico:** gestiona los tickets asignados, establece prioridades y escala los casos cuando es necesario.
-- **Administrador:** configura los parámetros del negocio, administra usuarios y empleados, supervisa solicitudes y controla procesos administrativos.
+## Ejecución local paso a paso
 
-## Características generales
+Requisitos: JDK 21, Node.js/npm y Docker Desktop para levantar PostgreSQL con Compose.
 
-- Aplicación accesible desde un navegador web.
-- Comunicación segura mediante HTTPS.
-- Integración con registradores externos de dominios mediante archivos XML.
-- Integración con plataformas externas de procesamiento de pagos.
-- Gestión de planes de hosting Chibcha-Platino, Chibcha-Plata y Chibcha-Oro.
-- Compatibilidad con plataformas Windows y Unix.
-- Manejo de diferentes periodicidades de pago: mensual, trimestral, semestral y anual.
-- Mecanismos de contingencia para proteger la información ante interrupciones de la persistencia principal.
+1. En la raíz del repositorio, crea `.env` copiando `.env`. Puedes usar el valor de ejemplo para una base local desechable; no lo reutilices fuera de desarrollo.
+2. Inicia PostgreSQL:
 
-## Estado del proyecto
+   ```powershell
+   docker compose up -d postgres
+   ```
 
-**En desarrollo.**
+   Compose crea la base `CHIBCHAWEB` en `localhost:5432` y conserva sus datos en el volumen `chibchaweb_data`.
 
-Actualmente, el proyecto se encuentra en la etapa de implementación, posterior al levantamiento de requerimientos y al modelado funcional y estructural del sistema.
+3. Abre otra ventana de PowerShell en la raíz y configura el entorno del backend para que coincida con `.env`:
 
-## Documentación
+   ```powershell
+   $env:DB_URL = "jdbc:postgresql://localhost:5432/CHIBCHAWEB"
+   $env:DB_USERNAME = "postgres"
+   $env:DB_PASSWORD = "ChibchaLocal2026"
+   $env:DEMO_DATA_ENABLED = "true"
+   $env:MAIL_FROM = "valearpa1417@gmail.com"
+   ```
 
-La documentación de análisis y diseño del proyecto comprende:
+4. Arranca Spring Boot:
 
-- Especificación de requerimientos funcionales y no funcionales.
-- Diagramas de casos de uso.
-- Diagrama de actores.
-- Modelo de dominio.
-- Diagramas y especificaciones complementarias del sistema.
+   ```powershell
+   .\Backend_ChibchaWeb\mvnw.cmd spring-boot:run
+   ```
 
-## Equipo de desarrollo
+   Hibernate crea/actualiza las tablas del modelo y el sembrador agrega los datos demo al iniciar.
 
-Proyecto académico desarrollado para la asignatura **Fundamentos de Ingeniería de Software** de la Universidad Distrital Francisco José de Caldas.
+5. En otra ventana de PowerShell, instala las dependencias del frontend y arráncalo:
 
-- Valentina Aguilar Perdomo
-- Silvana Martínez Pardo
+   ```powershell
+   cd .\ChibchaWeb
+   npm install
+   npm run dev
+   ```
 
-**Docente:** Henry Alberto Diosa.
+6. Abre `http://localhost:5173` y entra con uno de los correos demo de la tabla.
 
-## Licencia
+En PowerShell con políticas que impiden `npm.ps1`, usa `npm.cmd install` y `npm.cmd run dev`.
 
-Proyecto académico. No se ha definido una licencia de distribución de código abierto.
+## Correo de recuperación
+
+El origen predeterminado es `valearpa1417@gmail.com`; el destinatario es el correo ingresado por la cuenta. Para Gmail configura las variables del proceso backend con un App Password de Google (no la contraseña habitual):
+
+```powershell
+$env:MAIL_HOST = "smtp.gmail.com"
+$env:MAIL_PORT = "587"
+$env:MAIL_USERNAME = "valearpa1417@gmail.com"
+$env:MAIL_PASSWORD = "<App Password de Gmail>"
+$env:MAIL_SMTP_AUTH = "true"
+$env:MAIL_SMTP_STARTTLS = "true"
+```
+
+Sin credenciales SMTP válidas, el resto del sistema funciona, pero los correos de recuperación no se envían. El proyecto no incluye ni guarda una contraseña de correo.
+
+## Patrones de diseño
+
+- **Proxy:** `ProxyAutenticacion` envuelve `ServicioAutenticacionReal`. Antes de validar credenciales revisa el bloqueo; después del fallo cuenta intentos y bloquea al tercero. No contiene la consulta de usuario ni la comprobación de contraseña.
+- **Factory Method:** `CreatorGestorEnvioCorreo` define `crearCorreo` y el flujo de envío. `CreatorCorreoRecuperacionContrasenia` construye `CorreoRecuperacionContrasenia`; `ServicioCorreoSmtp` solo envía el producto, con remitente y destinatario.
+- **Template Method:** `ValidadorTarjeta.validar` fija los pasos comunes (longitud/dígitos, vencimiento y checksum Luhn) y delega la regla de franquicia en `ValidadorVisa`, `ValidadorMastercard` o `ValidadorDiners`. El código de seguridad se valida y no se almacena; el número guardado queda enmascarado.
+- **Strategy:** `EstrategiaExportacionXmlSolicitud` tiene estrategias separadas para registro (`EstrategiaXmlRegistro`) y transferencia (`EstrategiaXmlTransferencia`). `ExportadorSolicitudDominio` selecciona la estrategia según el tipo de solicitud. Genera una vista previa XML; no transmite el archivo al registrador externo.
+
+## Notas de implementación
+
+- `Rol` y `Permiso` son entidades persistentes: un usuario tiene un rol y ese rol lista los nombres de módulos autorizados.
+- El frontend usa el proxy de Vite para enviar `/api` a Spring Boot en el puerto 8081.
+- `MAIL_FROM` admite sobrescritura por entorno; su valor predeterminado es el correo solicitado.
+- La aplicación no obliga a HTTPS, de acuerdo con los RNF vigentes compartidos.
+- La sesión de bloqueo es local al proceso. No usa Redis ni una tabla de bloqueos.
+
+## Verificación conocida
+
+La compilación del backend se ejecuta con `mvnw.cmd -DskipTests compile`. En este equipo el empaquetado/arranque de Vite puede quedar bloqueado por Windows Application Control al cargar el módulo nativo de Rollup. Tampoco se pudo insertar datos en una instancia real durante esta edición porque no hay PostgreSQL escuchando en `localhost:5432` ni está disponible Docker/psql; el sembrador queda conectado al inicio del backend para ejecutarse cuando se levante PostgreSQL.

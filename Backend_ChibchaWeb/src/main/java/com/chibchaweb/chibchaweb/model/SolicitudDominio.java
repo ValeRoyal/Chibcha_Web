@@ -46,6 +46,16 @@ public class SolicitudDominio {
     protected SolicitudDominio() {
     }
 
+    public SolicitudDominio(Cliente clienteSolicitante, Dominio dominioSolicitado,
+                            EstadoSolicitudDominio estado, LocalDateTime fechaCreacion,
+                            TipoSolicitudDominio tipo) {
+        this.clienteSolicitante = clienteSolicitante;
+        this.dominioSolicitado = dominioSolicitado;
+        this.estado = estado;
+        this.fechaCreacion = fechaCreacion;
+        this.tipo = tipo;
+    }
+
     public UUID getIdSolicitudDominio() {
         return idSolicitudDominio;
     }

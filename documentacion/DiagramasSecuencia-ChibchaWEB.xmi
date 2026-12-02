@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmlns:xmi="http://schema.omg.org/spec/XMI/2.1" xmlns:uml="http://schema.omg.org/spec/UML/2.1" xmi:version="2.1">
+  <uml:Model xmi:id="model_chibcha" name="ChibchaWEB - Secuencias">
+    <packagedElement xmi:type="uml:Package" xmi:id="pkg_acceso" name="Módulo de acceso y cliente">
+      <packagedElement xmi:type="uml:Interaction" xmi:id="uc_login" name="CU-01 Iniciar sesión (flujo exitoso)">
+        <lifeline xmi:id="login_actor" name="Cliente"/>
+        <lifeline xmi:id="login_ui" name="React - Interfaz"/>
+        <lifeline xmi:id="login_ctrl" name="AccesoController"/>
+        <lifeline xmi:id="login_proxy" name="ProxyAutenticacion"/>
+        <lifeline xmi:id="login_auth" name="ServicioAutenticacionReal"/>
+        <lifeline xmi:id="login_repo" name="UsuarioRepository"/>
+        <lifeline xmi:id="login_session" name="HttpSession"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="uc_login_send_1" name="Ingresa correo y contraseña" covered="login_actor" message="uc_login_message_1"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="uc_login_recv_1" name="Ingresa correo y contraseña" covered="login_ui" message="uc_login_message_1"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="uc_login_send_2" name="POST /api/auth/login - InicioSesionRequest" covered="login_ui" message="uc_login_message_2"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="uc_login_recv_2" name="POST /api/auth/login - InicioSesionRequest" covered="login_ctrl" message="uc_login_message_2"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="uc_login_send_3" name="autenticar(correo, contraseña)" covered="login_ctrl" message="uc_login_message_3"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="uc_login_recv_3" name="autenticar(correo, contraseña)" covered="login_proxy" message="uc_login_message_3"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="uc_login_send_4" name="autenticar(correo, contraseña)" covered="login_proxy" message="uc_login_message_4"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="uc_login_recv_4" name="autenticar(correo, contraseña)" covered="login_auth" message="uc_login_message_4"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="uc_login_send_5" name="findByCorreoIgnoreCase(correo)" covered="login_auth" message="uc_login_message_5"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="uc_login_recv_5" name="findByCorreoIgnoreCase(correo)" covered="login_repo" message="uc_login_message_5"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="uc_login_send_6" name="Usuario con rol y estado" covered="login_repo" message="uc_login_message_6"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="uc_login_recv_6" name="Usuario con rol y estado" covered="login_auth" message="uc_login_message_6"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="uc_login_send_7" name="Verifica contraseña, estado activo y rol" covered="login_auth" message="uc_login_message_7"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="uc_login_recv_7" name="Verifica contraseña, estado activo y rol" covered="login_auth" message="uc_login_message_7"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="uc_login_send_8" name="Usuario autenticado" covered="login_auth" message="uc_login_message_8"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="uc_login_recv_8" name="Usuario autenticado" covered="login_proxy" message="uc_login_message_8"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="uc_login_send_9" name="Usuario autenticado - contador reiniciado" covered="login_proxy" message="uc_login_message_9"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="uc_login_recv_9" name="Usuario autenticado - contador reiniciado" covered="login_ctrl" message="uc_login_message_9"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="uc_login_send_10" name="Crea sesión, cambia ID y guarda usuarioId" covered="login_ctrl" message="uc_login_message_10"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="uc_login_recv_10" name="Crea sesión, cambia ID y guarda usuarioId" covered="login_session" message="uc_login_message_10"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="uc_login_send_11" name="Sesión establecida" covered="login_session" message="uc_login_message_11"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="uc_login_recv_11" name="Sesión establecida" covered="login_ctrl" message="uc_login_message_11"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="uc_login_send_12" name="UsuarioSesionResponse - rol y permisos" covered="login_ctrl" message="uc_login_message_12"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="uc_login_recv_12" name="UsuarioSesionResponse - rol y permisos" covered="login_ui" message="uc_login_message_12"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="uc_login_send_13" name="Muestra panel disponible para el rol" covered="login_ui" message="uc_login_message_13"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="uc_login_recv_13" name="Muestra panel disponible para el rol" covered="login_actor" message="uc_login_message_13"/>
+        <ownedComment xmi:type="uml:Comment" xmi:id="uc_login_note" body="Basado en AccesoController.iniciarSesion, ProxyAutenticacion y ServicioAutenticacionReal. Tres intentos fallidos consecutivos bloquean durante 15 minutos. Credenciales incorrectas, cuenta inactiva o usuario sin rol producen rechazo y no crean sesión."/>
+        <message xmi:id="uc_login_message_1" name="Ingresa correo y contraseña" messageSort="synchCall" sendEvent="uc_login_send_1" receiveEvent="uc_login_recv_1"/>
+        <message xmi:id="uc_login_message_2" name="POST /api/auth/login - InicioSesionRequest" messageSort="synchCall" sendEvent="uc_login_send_2" receiveEvent="uc_login_recv_2"/>
+        <message xmi:id="uc_login_message_3" name="autenticar(correo, contraseña)" messageSort="synchCall" sendEvent="uc_login_send_3" receiveEvent="uc_login_recv_3"/>
+        <message xmi:id="uc_login_message_4" name="autenticar(correo, contraseña)" messageSort="synchCall" sendEvent="uc_login_send_4" receiveEvent="uc_login_recv_4"/>
+        <message xmi:id="uc_login_message_5" name="findByCorreoIgnoreCase(correo)" messageSort="synchCall" sendEvent="uc_login_send_5" receiveEvent="uc_login_recv_5"/>
+        <message xmi:id="uc_login_message_6" name="Usuario con rol y estado" messageSort="reply" sendEvent="uc_login_send_6" receiveEvent="uc_login_recv_6"/>
+        <message xmi:id="uc_login_message_7" name="Verifica contraseña, estado activo y rol" messageSort="synchCall" sendEvent="uc_login_send_7" receiveEvent="uc_login_recv_7"/>
+        <message xmi:id="uc_login_message_8" name="Usuario autenticado" messageSort="reply" sendEvent="uc_login_send_8" receiveEvent="uc_login_recv_8"/>
+        <message xmi:id="uc_login_message_9" name="Usuario autenticado - contador reiniciado" messageSort="reply" sendEvent="uc_login_send_9" receiveEvent="uc_login_recv_9"/>
+        <message xmi:id="uc_login_message_10" name="Crea sesión, cambia ID y guarda usuarioId" messageSort="synchCall" sendEvent="uc_login_send_10" receiveEvent="uc_login_recv_10"/>
+        <message xmi:id="uc_login_message_11" name="Sesión establecida" messageSort="reply" sendEvent="uc_login_send_11" receiveEvent="uc_login_recv_11"/>
+        <message xmi:id="uc_login_message_12" name="UsuarioSesionResponse - rol y permisos" messageSort="reply" sendEvent="uc_login_send_12" receiveEvent="uc_login_recv_12"/>
+        <message xmi:id="uc_login_message_13" name="Muestra panel disponible para el rol" messageSort="reply" sendEvent="uc_login_send_13" receiveEvent="uc_login_recv_13"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Interaction" xmi:id="uc_ticket" name="CU-02 Crear ticket de soporte (flujo exitoso)">
+        <lifeline xmi:id="ticket_actor" name="Cliente autenticado"/>
+        <lifeline xmi:id="ticket_ui" name="React - Área de cliente"/>
+        <lifeline xmi:id="ticket_ctrl" name="OperacionesClienteController"/>
+        <lifeline xmi:id="ticket_interceptor" name="ControlAccesoInterceptor"/>
+        <lifeline xmi:id="ticket_user_repo" name="UsuarioRepository"/>
+        <lifeline xmi:id="ticket_role" name="Rol - Permiso"/>
+        <lifeline xmi:id="ticket_service" name="OperacionesClienteService"/>
+        <lifeline xmi:id="ticket_repo" name="TicketRepository"/>
+        <lifeline xmi:id="ticket_history_repo" name="EntradaHistorialTicketRepository"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="uc_ticket_send_1" name="Completa asunto, categoría y descripción" covered="ticket_actor" message="uc_ticket_message_1"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="uc_ticket_recv_1" name="Completa asunto, categoría y descripción" covered="ticket_ui" message="uc_ticket_message_1"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="uc_ticket_send_2" name="POST /api/cliente/tickets - CrearTicketRequest + cookie sesión" covered="ticket_ui" message="uc_ticket_message_2"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="uc_ticket_recv_2" name="POST /api/cliente/tickets - CrearTicketRequest + cookie sesión" covered="ticket_ctrl" message="uc_ticket_message_2"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="uc_ticket_send_3" name="Lee usuarioId de sesión y busca usuario" covered="ticket_interceptor" message="uc_ticket_message_3"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="uc_ticket_recv_3" name="Lee usuarioId de sesión y busca usuario" covered="ticket_user_repo" message="uc_ticket_message_3"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="uc_ticket_send_4" name="Usuario activo con rol" covered="ticket_user_repo" message="uc_ticket_message_4"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="uc_ticket_recv_4" name="Usuario activo con rol" covered="ticket_interceptor" message="uc_ticket_message_4"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="uc_ticket_send_5" name="permite(CLIENTE)" covered="ticket_interceptor" message="uc_ticket_message_5"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="uc_ticket_recv_5" name="permite(CLIENTE)" covered="ticket_role" message="uc_ticket_message_5"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="uc_ticket_send_6" name="Permiso concedido" covered="ticket_role" message="uc_ticket_message_6"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="uc_ticket_recv_6" name="Permiso concedido" covered="ticket_interceptor" message="uc_ticket_message_6"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="uc_ticket_send_7" name="Obtiene Cliente desde usuarioAutenticado" covered="ticket_ctrl" message="uc_ticket_message_7"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="uc_ticket_recv_7" name="Obtiene Cliente desde usuarioAutenticado" covered="ticket_ctrl" message="uc_ticket_message_7"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="uc_ticket_send_8" name="crearTicket(cliente, request)" covered="ticket_ctrl" message="uc_ticket_message_8"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="uc_ticket_recv_8" name="crearTicket(cliente, request)" covered="ticket_service" message="uc_ticket_message_8"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="uc_ticket_send_9" name="Guarda Ticket - ABIERTO, MEDIA, SOPORTE_TECNICO" covered="ticket_service" message="uc_ticket_message_9"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="uc_ticket_recv_9" name="Guarda Ticket - ABIERTO, MEDIA, SOPORTE_TECNICO" covered="ticket_repo" message="uc_ticket_message_9"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="uc_ticket_send_10" name="Ticket con id generado" covered="ticket_repo" message="uc_ticket_message_10"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="uc_ticket_recv_10" name="Ticket con id generado" covered="ticket_service" message="uc_ticket_message_10"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="uc_ticket_send_11" name="Guarda entrada: Ticket creado por el cliente" covered="ticket_service" message="uc_ticket_message_11"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="uc_ticket_recv_11" name="Guarda entrada: Ticket creado por el cliente" covered="ticket_history_repo" message="uc_ticket_message_11"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="uc_ticket_send_12" name="Entrada de historial guardada" covered="ticket_history_repo" message="uc_ticket_message_12"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="uc_ticket_recv_12" name="Entrada de historial guardada" covered="ticket_service" message="uc_ticket_message_12"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="uc_ticket_send_13" name="TicketCliente" covered="ticket_service" message="uc_ticket_message_13"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="uc_ticket_recv_13" name="TicketCliente" covered="ticket_ctrl" message="uc_ticket_message_13"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="uc_ticket_send_14" name="201 Created - ticket y estado" covered="ticket_ctrl" message="uc_ticket_message_14"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="uc_ticket_recv_14" name="201 Created - ticket y estado" covered="ticket_ui" message="uc_ticket_message_14"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="uc_ticket_send_15" name="Confirma creación del ticket" covered="ticket_ui" message="uc_ticket_message_15"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="uc_ticket_recv_15" name="Confirma creación del ticket" covered="ticket_actor" message="uc_ticket_message_15"/>
+        <ownedComment xmi:type="uml:Comment" xmi:id="uc_ticket_note" body="Basado en OperacionesClienteController.crearTicket, ModuloRequerido(CLIENTE), ControlAccesoInterceptor y OperacionesClienteService.crearTicket. Request: asunto obligatorio max 150, categoría max 40, descripción entre 20 y 1000 caracteres. Sin sesión o usuario activo: HTTP 401. Rol sin permiso CLIENTE: HTTP 403. Ticket e historial se guardan en una transacción."/>
+        <message xmi:id="uc_ticket_message_1" name="Completa asunto, categoría y descripción" messageSort="synchCall" sendEvent="uc_ticket_send_1" receiveEvent="uc_ticket_recv_1"/>
+        <message xmi:id="uc_ticket_message_2" name="POST /api/cliente/tickets - CrearTicketRequest + cookie sesión" messageSort="synchCall" sendEvent="uc_ticket_send_2" receiveEvent="uc_ticket_recv_2"/>
+        <message xmi:id="uc_ticket_message_3" name="Lee usuarioId de sesión y busca usuario" messageSort="synchCall" sendEvent="uc_ticket_send_3" receiveEvent="uc_ticket_recv_3"/>
+        <message xmi:id="uc_ticket_message_4" name="Usuario activo con rol" messageSort="reply" sendEvent="uc_ticket_send_4" receiveEvent="uc_ticket_recv_4"/>
+        <message xmi:id="uc_ticket_message_5" name="permite(CLIENTE)" messageSort="synchCall" sendEvent="uc_ticket_send_5" receiveEvent="uc_ticket_recv_5"/>
+        <message xmi:id="uc_ticket_message_6" name="Permiso concedido" messageSort="reply" sendEvent="uc_ticket_send_6" receiveEvent="uc_ticket_recv_6"/>
+        <message xmi:id="uc_ticket_message_7" name="Obtiene Cliente desde usuarioAutenticado" messageSort="synchCall" sendEvent="uc_ticket_send_7" receiveEvent="uc_ticket_recv_7"/>
+        <message xmi:id="uc_ticket_message_8" name="crearTicket(cliente, request)" messageSort="synchCall" sendEvent="uc_ticket_send_8" receiveEvent="uc_ticket_recv_8"/>
+        <message xmi:id="uc_ticket_message_9" name="Guarda Ticket - ABIERTO, MEDIA, SOPORTE_TECNICO" messageSort="synchCall" sendEvent="uc_ticket_send_9" receiveEvent="uc_ticket_recv_9"/>
+        <message xmi:id="uc_ticket_message_10" name="Ticket con id generado" messageSort="reply" sendEvent="uc_ticket_send_10" receiveEvent="uc_ticket_recv_10"/>
+        <message xmi:id="uc_ticket_message_11" name="Guarda entrada: Ticket creado por el cliente" messageSort="synchCall" sendEvent="uc_ticket_send_11" receiveEvent="uc_ticket_recv_11"/>
+        <message xmi:id="uc_ticket_message_12" name="Entrada de historial guardada" messageSort="reply" sendEvent="uc_ticket_send_12" receiveEvent="uc_ticket_recv_12"/>
+        <message xmi:id="uc_ticket_message_13" name="TicketCliente" messageSort="reply" sendEvent="uc_ticket_send_13" receiveEvent="uc_ticket_recv_13"/>
+        <message xmi:id="uc_ticket_message_14" name="201 Created - ticket y estado" messageSort="reply" sendEvent="uc_ticket_send_14" receiveEvent="uc_ticket_recv_14"/>
+        <message xmi:id="uc_ticket_message_15" name="Confirma creación del ticket" messageSort="reply" sendEvent="uc_ticket_send_15" receiveEvent="uc_ticket_recv_15"/>
+      </packagedElement>
+    </packagedElement>
+  </uml:Model>
+</xmi:XMI>

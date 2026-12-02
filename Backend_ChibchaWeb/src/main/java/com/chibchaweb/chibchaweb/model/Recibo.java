@@ -3,6 +3,7 @@ package com.chibchaweb.chibchaweb.model;
 
 import com.chibchaweb.chibchaweb.model.enums.EstadoPago;
 import com.chibchaweb.chibchaweb.model.enums.PeriodicidadPago;
+import com.chibchaweb.chibchaweb.model.actores.Cliente;
 import jakarta.persistence.*;
 import lombok.Setter;
 
@@ -29,6 +30,11 @@ public class Recibo {
     private Dominio dominio;
 
     @Setter
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "id_cliente", nullable = false)
+    private Cliente cliente;
+
+    @Setter
     @Enumerated(EnumType.STRING)
     @Column(name = "estado_pago")
     private EstadoPago estadoPago;
@@ -47,6 +53,17 @@ public class Recibo {
     private BigDecimal valor;
 
     protected Recibo() {
+    }
+
+    public Recibo(String concepto, Dominio dominio, Cliente cliente, EstadoPago estadoPago,
+                  LocalDateTime fechaEmision, PeriodicidadPago periodicidad, BigDecimal valor) {
+        this.concepto = concepto;
+        this.dominio = dominio;
+        this.cliente = cliente;
+        this.estadoPago = estadoPago;
+        this.fechaEmision = fechaEmision;
+        this.periodicidad = periodicidad;
+        this.valor = valor;
     }
 
     public UUID getIdRecibo() {
@@ -75,6 +92,10 @@ public class Recibo {
 
     public BigDecimal getValor() {
         return valor;
+    }
+
+    public Cliente getCliente() {
+        return cliente;
     }
 }
 

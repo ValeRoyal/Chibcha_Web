@@ -4,6 +4,7 @@ package com.chibchaweb.chibchaweb.model;
 import com.chibchaweb.chibchaweb.model.enums.PeriodicidadPago;
 import com.chibchaweb.chibchaweb.model.enums.PlataformaServidor;
 import com.chibchaweb.chibchaweb.model.enums.TipoPlanHosting;
+import com.chibchaweb.chibchaweb.model.actores.Cliente;
 import jakarta.persistence.*;
 import lombok.Setter;
 
@@ -47,11 +48,29 @@ public class Dominio {
     private LocalDate proximaFechaPago;
 
     @Setter
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "id_cliente", nullable = false)
+    private Cliente cliente;
+
+    @Setter
     @OneToOne
     @JoinColumn(name = "id_tarjeta")
     private Tarjeta tarjetaAsociada;
 
     protected Dominio() {
+    }
+
+    public Dominio(String nombre, LocalDate fechaRegistro, PeriodicidadPago periodicidadPago,
+                   TipoPlanHosting planHosting, PlataformaServidor plataforma,
+                   LocalDate proximaFechaPago, Cliente cliente, Tarjeta tarjetaAsociada) {
+        this.nombre = nombre;
+        this.fechaRegistro = fechaRegistro;
+        this.periodicidadPago = periodicidadPago;
+        this.planHosting = planHosting;
+        this.plataforma = plataforma;
+        this.proximaFechaPago = proximaFechaPago;
+        this.cliente = cliente;
+        this.tarjetaAsociada = tarjetaAsociada;
     }
 
     public UUID getIdDominio() {
@@ -84,6 +103,10 @@ public class Dominio {
 
     public Tarjeta getTarjetaAsociada() {
         return tarjetaAsociada;
+    }
+
+    public Cliente getCliente() {
+        return cliente;
     }
 }
 

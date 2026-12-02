@@ -50,4 +50,15 @@ public class ChequePago {
 
     protected ChequePago() {
     }
+
+    public ChequePago(String documentoGenerado, EstadoEnvioCheque estadoEnvio,
+                      LocalDateTime fechaGeneracion, YearMonth periodoPago,
+                      BigDecimal valor, Distribuidor distribuidor) {
+        this.documentoGenerado = documentoGenerado;
+        this.estadoEnvio = estadoEnvio;
+        this.fechaGeneracion = fechaGeneracion;
+        this.periodoPago = periodoPago;
+        this.valor = valor;
+        this.distribuidor = distribuidor;
+    }
 }

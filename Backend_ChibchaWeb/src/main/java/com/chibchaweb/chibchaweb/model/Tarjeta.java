@@ -1,5 +1,6 @@
 package com.chibchaweb.chibchaweb.model;
 
+import com.chibchaweb.chibchaweb.model.actores.Cliente;
 
 import jakarta.persistence.*;
 import lombok.Setter;
@@ -22,10 +23,30 @@ public abstract class Tarjeta {
     private String numero;
 
     @Setter
+    @Column(name = "nombre_titular", length = 120)
+    private String nombreTitular;
+
+    @Setter
     @Column(name = "fecha_vencimiento")
     private YearMonth fechaVencimiento;
 
+    @Setter
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "id_cliente", nullable = false)
+    private Cliente cliente;
+
     protected Tarjeta() {
+    }
+
+    protected Tarjeta(String numero, YearMonth fechaVencimiento, Cliente cliente) {
+        this.numero = numero;
+        this.fechaVencimiento = fechaVencimiento;
+        this.cliente = cliente;
+    }
+
+    protected Tarjeta(String numero, String nombreTitular, YearMonth fechaVencimiento, Cliente cliente) {
+        this(numero, fechaVencimiento, cliente);
+        this.nombreTitular = nombreTitular;
     }
 
     public UUID getIdTarjeta() {
@@ -39,5 +60,11 @@ public abstract class Tarjeta {
     public YearMonth getFechaVencimiento() {
         return fechaVencimiento;
     }
+
+    public Cliente getCliente() {
+        return cliente;
+    }
+
+    public String getNombreTitular() { return nombreTitular; }
 }
 

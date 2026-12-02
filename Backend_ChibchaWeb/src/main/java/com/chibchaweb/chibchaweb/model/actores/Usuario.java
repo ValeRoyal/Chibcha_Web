@@ -1,7 +1,7 @@
 package com.chibchaweb.chibchaweb.model.actores;
 
 import com.chibchaweb.chibchaweb.model.enums.EstadoUsuario;
-import com.chibchaweb.chibchaweb.model.enums.RolUsuario;
+import com.chibchaweb.chibchaweb.model.Rol;
 import jakarta.persistence.*;
 import lombok.Setter;
 
@@ -31,6 +31,10 @@ public abstract class Usuario {
     private String correo;
 
     @Setter
+    @Column(name = "identificacion", unique = true, length = 30)
+    private String identificacion;
+
+    @Setter
     @Column(name = "contrasenia", nullable = false)
     private String contrasenia;
 
@@ -50,9 +54,9 @@ public abstract class Usuario {
     @Column(name = "telefono", nullable = false, length = 20)
     private String telefono;
 
-    @Enumerated(EnumType.STRING)
-    @Column(name = "rol", nullable = false, length = 40)
-    private RolUsuario rol;
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "id_rol")
+    private Rol rol;
 
     @Setter
     @Enumerated(EnumType.STRING)
@@ -70,17 +74,19 @@ public abstract class Usuario {
     protected Usuario(
             String nombre,
             String apellidos,
+            String identificacion,
             String correo,
             String contrasenia,
             Integer pais,
             String ciudad,
             String direccionResidencia,
             String telefono,
-            RolUsuario rol,
+            Rol rol,
             EstadoUsuario estadoUsuario
     ) {
         this.nombre = nombre;
         this.apellidos = apellidos;
+        this.identificacion = identificacion;
         this.correo = correo;
         this.contrasenia = contrasenia;
         this.pais = pais;
@@ -110,6 +116,10 @@ public abstract class Usuario {
         return correo;
     }
 
+    public String getIdentificacion() {
+        return identificacion;
+    }
+
     public String getContrasenia() {
         return contrasenia;
     }
@@ -130,9 +140,11 @@ public abstract class Usuario {
         return telefono;
     }
 
-    public RolUsuario getRol() {
+    public Rol getRol() {
         return rol;
     }
+
+    public void setRol(Rol rol) { this.rol = rol; }
 
     public EstadoUsuario getEstadoUsuario() {
         return estadoUsuario;

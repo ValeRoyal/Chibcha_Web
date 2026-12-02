@@ -43,6 +43,15 @@ public class Pago {
     protected Pago() {
     }
 
+    public Pago(EstadoPago estadoPago, LocalDateTime fechaIntento, Recibo recibo,
+                String referenciaTransaccion, BigDecimal valor) {
+        this.estadoPago = estadoPago;
+        this.fechaIntento = fechaIntento;
+        this.recibo = recibo;
+        this.referenciaTransaccion = referenciaTransaccion;
+        this.valor = valor;
+    }
+
     public UUID getIdPago() {
         return idPago;
     }
