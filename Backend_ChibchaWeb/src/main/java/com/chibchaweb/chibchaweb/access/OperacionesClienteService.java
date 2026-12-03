@@ -67,6 +67,10 @@ public class OperacionesClienteService {
                 solicitud.getTipo(), solicitud.getEstado(), solicitud.getFechaCreacion());
     }
 
+    public boolean dominioDisponible(String nombreDominio) {
+        return dominioRepository.findByNombreIgnoreCase(nombreDominio.trim()).isEmpty();
+    }
+
     @Transactional
     public ResumenClienteResponse.TicketCliente crearTicket(Cliente cliente, CrearTicketRequest request) {
         LocalDateTime ahora = LocalDateTime.now();

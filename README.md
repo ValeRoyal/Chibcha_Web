@@ -62,10 +62,11 @@ Requisitos: JDK 21, Node.js/npm y Docker Desktop para levantar PostgreSQL con Co
    $env:MAIL_FROM = "valearpa1417@gmail.com"
    ```
 
-4. Arranca Spring Boot:
+4. En esa terminal, entra a la carpeta del backend y arranca Spring Boot:
 
    ```powershell
-   .\Backend_ChibchaWeb\mvnw.cmd spring-boot:run
+   cd .\Backend_ChibchaWeb
+   .\mvnw.cmd spring-boot:run
    ```
 
    Hibernate crea/actualiza las tablas del modelo y el sembrador agrega los datos demo al iniciar.
@@ -108,6 +109,8 @@ Sin credenciales SMTP válidas, el resto del sistema funciona, pero los correos 
 
 - `Rol` y `Permiso` son entidades persistentes: un usuario tiene un rol y ese rol lista los nombres de módulos autorizados.
 - El frontend usa el proxy de Vite para enviar `/api` a Spring Boot en el puerto 8081.
+- Las vistas React reutilizan las plantillas originales suministradas en `ChibchaWeb/src/presentation/reference`. `ReferenceTemplate` conserva el HTML/CSS y elimina scripts incrustados; React controla la sesión, validación y llamadas a la API. La landing conserva el flujo de iniciar sesión, registrarse y recuperar acceso; cada rol abre su HTML y conecta sus controles con las operaciones existentes. Las páginas separadas de petición y recibo también se usan para mostrar formularios y recibos con información persistida, sustituyendo los datos estáticos de demostración.
+- Los flujos conectados siguen las actividades disponibles: consulta de disponibilidad y envío de solicitud de dominio; captura/validación de tarjeta; lista, detalle y decisión del analista de dominios; lista, detalle y gestión de tickets; y consulta del resumen del distribuidor. El diagrama indica iniciar cobro al aceptar una solicitud, pero no hay integración de pagos para ejecutarlo. Tampoco se calcula una liquidación nueva del distribuidor: el modelo no asocia dominios ni recibos con distribuidores.
 - `MAIL_FROM` admite sobrescritura por entorno; su valor predeterminado es el correo solicitado.
 - La aplicación no obliga a HTTPS, de acuerdo con los RNF vigentes compartidos.
 - La sesión de bloqueo es local al proceso. No usa Redis ni una tabla de bloqueos.

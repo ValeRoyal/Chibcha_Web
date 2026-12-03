@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ChibchaWEB · Hosting y gestión de dominios</title>
+<style>
+:root{--cafe:#3A2220;--vino:#6B1F36;--vino2:#852A45;--matcha:#A8B89A;--salvia:#D8E2CF;--marfil:#FFFCF7;--verde:#35483A;--card:#FFFFFF;--ink:#2B2B27;--muted:#6B6F63;--line:#E4E7DC;--bg2:#EEF2E8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--card:#25302A;--ink:#F1EEE6;--muted:#B5BBAA;--line:#3A473E;--marfil:#1B231E;--bg2:#202A24;--salvia:#2F3D33;--verde:#CFE0C4}}
+:root[data-theme="dark"]{--card:#25302A;--ink:#F1EEE6;--muted:#B5BBAA;--line:#3A473E;--marfil:#1B231E;--bg2:#202A24;--salvia:#2F3D33;--verde:#CFE0C4}
+html{scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,"Times New Roman",serif;background:var(--marfil);color:var(--ink);line-height:1.55}
+a{color:inherit}
+h1,h2,h3{font-weight:600;line-height:1.2;margin:0 0 10px}
+h2{font-size:clamp(24px,4vw,32px)}
+p{margin:0 0 12px}
+.w{max-width:1040px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+header{position:sticky;top:0;z-index:10;background:var(--cafe);color:#F6EFE4;padding-top:env(safe-area-inset-top,0px)}
+header .w{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-size:21px;text-decoration:none;color:#F6EFE4}
+.brand svg{width:36px;height:36px}
+nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+nav a{text-decoration:none;color:#E3D6C4;font-size:15px;padding:8px 10px;border-radius:8px}
+nav a:hover{background:rgba(255,255,255,.1)}
+.btn{display:inline-block;border:0;border-radius:12px;padding:12px 22px;font:inherit;font-size:16px;cursor:pointer;text-decoration:none;background:var(--vino);color:#fff}
+.btn:hover{background:var(--vino2)}
+.btn.alt{background:transparent;color:inherit;border:1.5px solid currentColor}
+nav a.cta{background:var(--matcha);color:var(--verde);font-weight:700;padding:9px 18px}
+nav a.cta:hover{background:var(--salvia)}
+.hero{background:linear-gradient(135deg,var(--cafe),var(--vino));color:#F6EFE4;padding:clamp(48px,9vw,96px) 0}
+.hero h1{font-size:clamp(32px,6vw,52px)}
+.hero p{max-width:620px;font-size:18px;color:#EADFD0}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 26px}
+.badges span{background:rgba(255,255,255,.12);border-radius:20px;padding:5px 14px;font-size:14px}
+.hero .btn{background:var(--matcha);color:var(--verde);font-weight:700;margin:0 10px 10px 0}
+.hero .btn.alt{background:transparent;color:#F6EFE4}
+section.s{padding:clamp(44px,7vw,72px) 0}
+section.alt{background:var(--bg2)}
+.lead{color:var(--muted);max-width:680px}
+.g{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:26px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+.c h3{font-size:20px}
+.c ul{padding-left:18px;margin:8px 0 0;color:var(--muted)}
+.ic{width:42px;height:42px;border-radius:12px;background:var(--salvia);color:var(--verde);display:grid;place-items:center;margin-bottom:12px}
+.ic svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.note{font-size:14px;color:var(--muted);border-left:3px solid var(--matcha);padding-left:12px;margin-top:20px}
+.pk{text-align:center}
+.pk .tag{display:inline-block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--vino);margin-bottom:6px}
+.pk .btn{margin-top:8px;width:100%}
+.pk.sel{border:2px solid var(--vino)}
+.steps{counter-reset:s;display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin:26px 0}
+.st{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;position:relative}
+.st::before{counter-increment:s;content:counter(s);position:absolute;top:-14px;left:20px;width:30px;height:30px;border-radius:50%;background:var(--vino);color:#fff;display:grid;place-items:center;font-weight:700}
+.opts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.opt{background:var(--bg2);border:1.5px solid var(--line);border-radius:10px;padding:8px 14px;font:inherit;font-size:15px;color:var(--ink);cursor:pointer}
+.opt.on{background:var(--vino);border-color:var(--vino);color:#fff}
+.sum{background:var(--salvia);color:var(--verde);border-radius:14px;padding:16px 20px;margin-bottom:18px;font-size:17px}
+.cm{font-size:48px;color:var(--vino);font-weight:700;line-height:1}
+.pay{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.pay span{border:1.5px solid var(--matcha);border-radius:10px;padding:6px 16px;font-weight:700;font-size:14px;letter-spacing:.05em}
+.panel{display:none;min-height:70vh;padding:48px 0;background:var(--bg2)}
+.panel:target,.panel.on{display:block}
+.fm{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:30px;max-width:420px;margin:0 auto}
+.fm label{display:block;font-size:14px;margin:14px 0 4px;color:var(--muted)}
+.fm input{width:100%;font:inherit;padding:11px 14px;border-radius:10px;border:1.5px solid var(--matcha);background:var(--marfil);color:var(--ink)}
+.fm .btn{width:100%;margin-top:20px}
+.fm .lk{display:block;margin-top:14px;font-size:14px;text-align:center;color:var(--vino)}
+.ok{display:none;background:var(--salvia);color:var(--verde);border-radius:10px;padding:12px 14px;margin-top:16px;font-size:14px}
+.ok.on{display:block}
+footer{background:var(--cafe);color:#E3D6C4;padding:44px 0 24px}
+footer .g{margin-top:0}
+footer h3{font-size:16px;color:#fff}
+footer a{display:block;text-decoration:none;padding:3px 0}
+footer a:hover{text-decoration:underline}
+footer .li{display:flex;align-items:center;gap:8px}
+footer .li svg{width:20px;height:20px;fill:var(--matcha)}
+.cp{border-top:1px solid rgba(255,255,255,.15);margin-top:28px;padding-top:16px;font-size:13px;color:#B9A996}
+</style>
+</head>
+<body>
+<header><div class="w">
+<a class="brand" href="#inicio"><svg viewBox="0 0 48 48" fill="none" stroke="#A8B89A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="12" r="5"/><path d="M17 8l3 2M31 8l-3 2M24 3v3"/><path d="M24 17v11M16 22h16"/><path d="M6 36c4 4 8 4 12 0s8-4 12 0 8 4 12 0"/></svg>ChibchaWEB</a>
+<nav aria-label="Principal">
+<a href="#inicio">Inicio</a><a href="#servicios">Servicios</a><a href="#planes">Planes de hosting</a><a href="#distribuidores">Distribuidores</a><a class="cta" href="#login">Iniciar sesión</a>
+</nav></div></header>
+
+<main id="home">
+<section class="hero" id="inicio"><div class="w">
+<h1>Tu presencia en Internet comienza aquí.</h1>
+<p>Encuentra el alojamiento web que necesitas, elige tu plataforma y configura la modalidad de pago que mejor se adapte a ti.</p>
+<div class="badges"><span>Empresa de hospedaje web · Sugamuxi</span><span>Colombia y países vecinos</span></div>
+<a class="btn" href="#planes">Explorar planes de hosting</a><a class="btn alt" href="#login">Iniciar sesión</a>
+<p style="margin-top:22px;font-size:16px">ChibchaWEB ofrece alojamiento web y gestión de dominios para que personas y organizaciones tengan presencia en Internet.</p>
+</div></section>
+
+<section class="s" id="servicios"><div class="w">
+<h2>Servicios</h2><p class="lead">Lo que ChibchaWEB pone a tu disposición.</p>
+<div class="g">
+<div class="c"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></div><h3>Alojamiento web</h3><ul><li>Tres paquetes comerciales de hosting</li><li>Plataformas Windows y Unix</li><li>Diferentes modalidades de pago</li></ul></div>
+<div class="c"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></div><h3>Gestión de dominios</h3><ul><li>Solicitud de registro de dominios</li><li>Solicitud de transferencia de dominios existentes</li><li>Seguimiento de las solicitudes realizadas</li></ul></div>
+<div class="c"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></div><h3>Atención y soporte técnico</h3><ul><li>Sistema de tickets para reportar anomalías</li><li>Atención organizada por niveles de soporte</li><li>Seguimiento de los incidentes reportados</li></ul></div>
+</div>
+<p class="note">El registro y la transferencia de dominios se gestionan ante registradores externos; ChibchaWEB tramita la solicitud, pero no es directamente un registrador.</p>
+</div></section>
+
+<section class="s alt" id="planes"><div class="w">
+<h2>Planes de hosting</h2><p class="lead">Tres niveles de servicio para que elijas el que mejor se ajuste a tus necesidades.</p>
+<div class="g">
+<div class="c pk"><span class="tag">Paquete</span><h3>Chibcha-Platino</h3><p>Un nivel de servicio pensado para quienes buscan el paquete más completo de la oferta.</p><button class="btn" data-pk="Chibcha-Platino">Seleccionar paquete</button></div>
+<div class="c pk"><span class="tag">Paquete</span><h3>Chibcha-Plata</h3><p>Un nivel intermedio para quienes quieren equilibrio entre alcance y necesidades.</p><button class="btn" data-pk="Chibcha-Plata">Seleccionar paquete</button></div>
+<div class="c pk"><span class="tag">Paquete</span><h3>Chibcha-Oro</h3><p>Un nivel de servicio para dar tus primeros pasos o hacer crecer tu presencia en línea.</p><button class="btn" data-pk="Chibcha-Oro">Seleccionar paquete</button></div>
+</div>
+
+<h2 style="margin-top:56px">Arma el plan de hosting que necesitas</h2>
+<p class="lead">Tu contratación combina tres decisiones, una a la vez.</p>
+<div class="steps">
+<div class="st"><h3>Elige tu paquete</h3><p style="color:var(--muted)">Uno de los tres paquetes disponibles.</p><div class="opts" id="o-pk"><button class="opt" data-v="Chibcha-Platino">Platino</button><button class="opt" data-v="Chibcha-Plata">Plata</button><button class="opt" data-v="Chibcha-Oro">Oro</button></div></div>
+<div class="st"><h3>Selecciona tu plataforma</h3><p style="color:var(--muted)">Es el sistema operativo base del servidor donde se alojará tu servicio.</p><div class="opts" id="o-pl"><button class="opt" data-v="Windows">Windows</button><button class="opt" data-v="Unix">Unix</button></div></div>
+<div class="st"><h3>Escoge tu modalidad de pago</h3><p style="color:var(--muted)">Cada cuánto se realiza el pago del servicio.</p><div class="opts" id="o-pa"><button class="opt" data-v="Mensual">Mensual</button><button class="opt" data-v="Trimestral">Trimestral</button><button class="opt" data-v="Semestral">Semestral</button><button class="opt" data-v="Anual">Anual</button></div></div>
+</div>
+<div class="sum" id="sum" aria-live="polite"></div>
+<a class="btn" href="#login">Iniciar contratación</a>
+<p class="note">Para contratar necesitas iniciar sesión o crear una cuenta. Solo puedes combinar las opciones definidas por ChibchaWEB.</p>
+</div></section>
+
+<section class="s" id="plataformas"><div class="w">
+<h2>Plataformas disponibles</h2><p class="lead">Al configurar tu servicio eliges la plataforma operativa base.</p>
+<div class="g">
+<div class="c"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 5l8-1v8H3zM13 4l8-1v9h-8zM3 14h8v7l-8-1zM13 14h8v7l-8-1z"/></svg></div><h3>Windows</h3><p>Plataforma de servidor Windows. Opción disponible para contratar tu servicio de hosting.</p></div>
+<div class="c"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 6l5 5-5 5M12 17h8"/></svg></div><h3>Unix</h3><p>Plataforma de servidor Unix. Opción disponible para contratar tu servicio de hosting.</p></div>
+</div></div></section>
+
+<section class="s alt" id="pagos"><div class="w">
+<h2>Modalidades de pago</h2>
+<p class="lead">Elige la periodicidad de facturación al contratar tu servicio.</p>
+<div class="g" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))">
+<div class="c"><h3>Mensual</h3></div><div class="c"><h3>Trimestral</h3></div><div class="c"><h3>Semestral</h3></div><div class="c"><h3>Anual</h3></div>
+</div>
+<p style="margin-top:22px">El sistema permite registrar tarjetas de crédito previamente validadas:</p>
+<div class="pay"><span>VISA</span><span>MASTERCARD</span><span>DINERS</span></div>
+</div></section>
+
+<section class="s" id="distribuidores"><div class="w">
+<h2>Programa de distribuidores</h2>
+<p class="lead">Los distribuidores administran dominios y el sistema les asigna automáticamente una categoría según la cantidad que administran. No se puede modificar manualmente.</p>
+<div class="g">
+<div class="c"><span class="tag" style="color:var(--vino);font-size:13px;letter-spacing:.08em">DISTRIBUIDOR BÁSICO</span><div class="cm">10 %</div><p style="margin-top:10px">de comisión. Menos de 100 dominios administrados.</p></div>
+<div class="c" style="border:2px solid var(--vino)"><span class="tag" style="color:var(--vino);font-size:13px;letter-spacing:.08em">DISTRIBUIDOR PREMIUM</span><div class="cm">15 %</div><p style="margin-top:10px">de comisión. Más de 100 dominios administrados.</p></div>
+</div>
+<p style="margin-top:22px">El sistema calcula automáticamente la comisión aplicando el porcentaje de tu categoría sobre los montos cobrados. La liquidación es mensual, según los dominios activos que administras. Desde tu cuenta podrás consultar tus dominios, tu categoría y tu comisión.</p>
+<a class="btn" href="#login">Participar como distribuidor</a>
+</div></section>
+</main>
+
+<section class="panel" id="login"><div class="w"><div class="fm">
+<h2>Iniciar sesión</h2><p style="color:var(--muted)">Accede a tu cuenta de ChibchaWEB.</p>
+<label for="le">Correo electrónico</label><input id="le" type="email" autocomplete="email" placeholder="tucorreo@ejemplo.com">
+<label for="lp">Contraseña</label><input id="lp" type="password" autocomplete="current-password">
+<button class="btn" type="button" id="lb">Iniciar sesión</button>
+<div class="ok" id="lok">Credenciales recibidas. En el sistema real serás dirigido al módulo de tu rol.</div>
+<a class="lk" href="#recuperar">¿Olvidaste tu contraseña?</a>
+<a class="lk" href="#registro">¿No tienes cuenta? Regístrate</a>
+<a class="lk" href="#inicio" style="color:var(--muted)">← Volver al inicio</a>
+</div></div></section>
+
+<section class="panel" id="recuperar"><div class="w"><div class="fm">
+<h2>Recuperar contraseña</h2><p style="color:var(--muted)">Ingresa el correo electrónico registrado en tu cuenta.</p>
+<label for="re">Correo electrónico</label><input id="re" type="email" placeholder="tucorreo@ejemplo.com">
+<button class="btn" type="button" id="rb">Enviar solicitud de recuperación</button>
+<div class="ok" id="rok">Hemos procesado tu solicitud. Revisa el correo electrónico asociado a tu cuenta.</div>
+<a class="lk" href="#login">← Volver a Iniciar sesión</a>
+</div></div></section>
+
+<section class="panel" id="registro"><div class="w"><div class="fm">
+<h2>Crear cuenta</h2><p style="color:var(--muted)">Regístrate para contratar servicios de ChibchaWEB.</p>
+<label for="rn">Nombre</label><input id="rn" type="text" autocomplete="name">
+<label for="rc">Correo electrónico</label><input id="rc" type="email" autocomplete="email">
+<label for="rpw">Contraseña</label><input id="rpw" type="password" autocomplete="new-password">
+<button class="btn" type="button" id="rg">Crear cuenta</button>
+<div class="ok" id="gok">Solicitud de registro recibida.</div>
+<a class="lk" href="#login">← Ya tengo cuenta</a>
+</div></div></section>
+
+<footer><div class="w">
+<div class="g">
+<div><h3>ChibchaWEB</h3><p>Servicios de hosting y gestión de dominios.</p><p>Ubicación: Sugamuxi<br>Cobertura: Colombia y países vecinos</p></div>
+<div><h3>Navegación</h3><a href="#inicio">Inicio</a><a href="#servicios">Servicios</a><a href="#planes">Planes de hosting</a><a href="#distribuidores">Distribuidores</a><a href="#login">Iniciar sesión</a></div>
+<div><h3>Desarrollado por</h3>
+<!-- TODO: reemplazar cada href por la URL real del perfil personal de LinkedIn -->
+<a class="li" href="https://www.linkedin.com/in/REEMPLAZAR-PERFIL-SILVANA-MARTINEZ" target="_blank" rel="noopener" data-ph><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6c.6-1 1.9-1.9 3.9-1.9 4 0 4.8 2.600 4.800 6V21h-4v-5c0-1.300 0-3-1.900-3s-2.100 1.400-2.100 2.900V21h-4z"/></svg>Silvana Martínez</a>
+<a class="li" href="https://www.linkedin.com/in/REEMPLAZAR-PERFIL-VALENTINA-AGUILAR" target="_blank" rel="noopener" data-ph><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6c.6-1 1.9-1.9 3.9-1.9 4 0 4.8 2.600 4.800 6V21h-4v-5c0-1.300 0-3-1.900-3s-2.100 1.400-2.100 2.900V21h-4z"/></svg>Valentina Aguilar</a>
+<p style="font-size:12px;color:#B9A996;margin-top:6px">Enlaces provisionales de LinkedIn, pendientes de reemplazo.</p></div>
+</div>
+<div class="cp">© ChibchaWEB. Todos los derechos reservados.</div>
+</div></footer>
+
+
+</body>
+</html>

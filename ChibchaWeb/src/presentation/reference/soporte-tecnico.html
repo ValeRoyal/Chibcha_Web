@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ChibchaWeb · Soporte Técnico</title>
+<style>
+:root{--cafe:#3A2220;--vino:#6B1F36;--vino2:#852A45;--matcha:#A8B89A;--salvia:#D8E2CF;--marfil:#FFFCF7;--verde:#35483A;--card:#FFFFFF;--ink:#2B2B27;--muted:#6B6F63;--line:#E4E7DC;--bg2:#EEF2E8;--tint:#FBF1F3;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--card:#25302A;--ink:#F1EEE6;--muted:#B5BBAA;--line:#3A473E;--marfil:#1B231E;--bg2:#202A24;--salvia:#2F3D33;--verde:#CFE0C4;--tint:#3A2530}}
+:root[data-theme="dark"]{--card:#25302A;--ink:#F1EEE6;--muted:#B5BBAA;--line:#3A473E;--marfil:#1B231E;--bg2:#202A24;--salvia:#2F3D33;--verde:#CFE0C4;--tint:#3A2530}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:Georgia,"Times New Roman",serif;background:var(--marfil);color:var(--ink);display:flex;flex-direction:column;min-height:100vh}
+button{font:inherit;cursor:pointer}
+.top{background:var(--cafe);color:#F6EFE4;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;flex:none;position:relative;z-index:5}
+.brand{display:flex;align-items:center;gap:12px;font-size:21px}
+.brand svg{width:38px;height:38px}
+.user{display:flex;align-items:center;gap:14px;position:relative}
+.uid{text-align:right;line-height:1.25;font-size:13px;color:#E3D6C4}
+.uid b{display:block;color:#fff;font-size:14px;font-weight:600}
+.av{width:42px;height:42px;border-radius:50%;background:var(--matcha);color:var(--verde);border:2px solid #E3D6C4;font-weight:700;font-size:15px}
+.menu{position:absolute;right:0;top:54px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;min-width:180px;padding:6px;display:none;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.menu.on{display:block}
+.menu button{display:block;width:100%;text-align:left;background:none;border:0;padding:10px 12px;border-radius:8px;color:var(--ink);font-size:14px}
+.menu button:hover{background:var(--salvia)}
+.wrap{display:flex;flex:1;min-height:0}
+.side{background:var(--vino);width:230px;padding:18px 12px;display:flex;flex-direction:column;justify-content:center;gap:6px;flex:none;transition:width .2s;position:relative}
+.side.col{width:72px}
+.side.col .lbl{display:none}
+.side.col .nav{justify-content:center;padding:13px 0}
+.nav{display:flex;align-items:center;gap:14px;background:none;border:0;color:#F2DDE3;padding:13px 16px;border-radius:12px;text-align:left;font-size:15px;width:100%}
+.nav svg{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.nav:hover{background:rgba(255,255,255,.1)}
+.nav.act{background:var(--marfil);color:var(--vino);font-weight:700}
+.tog{position:absolute;top:10px;right:10px;background:none;border:0;color:#F2DDE3;width:30px;height:30px;border-radius:8px}
+.tog:hover{background:rgba(255,255,255,.12)}
+.side.col .tog{right:21px}
+main{flex:1;min-width:0;overflow:auto;padding:34px clamp(18px,4vw,56px) 48px;position:relative}
+main.bg-a{background:var(--marfil)}
+main.bg-b{background:var(--bg2)}
+.wm{position:absolute;right:-30px;bottom:-30px;width:340px;opacity:.07;pointer-events:none;color:var(--verde)}
+.view{display:none;max-width:1080px;margin:0 auto;position:relative}
+.view.on{display:block}
+h1{font-size:30px;font-weight:600;margin:0 0 4px;color:var(--verde)}
+.sub{color:var(--muted);margin:0 0 26px;font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px}
+.card h2{margin:0 0 16px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.btn{background:var(--vino);color:#fff;border:0;border-radius:12px;padding:11px 20px;font-size:15px}
+.btn:hover{background:var(--vino2)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.sec{background:transparent;color:var(--vino);border:1.5px solid var(--vino)}
+.btn.sm{padding:9px 16px;font-size:14px}
+.btn.gr{background:var(--verde);color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn.gr{color:#16201A}:root:not([data-theme="light"]) .btn.sec{color:#F2B9C8;border-color:#F2B9C8}}
+/* Inicio */
+.hero{display:flex;gap:22px;align-items:center;background:var(--salvia);border:1px solid var(--line);border-radius:22px;padding:28px;margin-bottom:22px}
+.hav{width:76px;height:76px;border-radius:50%;background:var(--vino);color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;flex:none}
+.hero h2{margin:0 0 4px;font-size:24px;color:var(--verde);font-weight:600}
+.hero p{margin:0;color:var(--muted);line-height:1.5}
+.chip{display:inline-block;background:var(--vino);color:#fff;border-radius:999px;padding:4px 14px;font-size:13px;letter-spacing:.04em;margin-top:10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.go{display:flex;flex-direction:column;gap:10px;text-align:left;width:100%;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;color:var(--ink);transition:border-color .2s,transform .2s}
+.go:hover{border-color:var(--vino);transform:translateY(-2px)}
+.go svg{width:34px;height:34px;stroke:var(--vino);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.go b{font-size:20px;color:var(--verde);font-weight:600}
+.go span{color:var(--muted);font-size:14px}
+/* Tickets */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tab{background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:8px 18px;font-size:14px;color:var(--ink)}
+.tab.on{background:var(--verde);border-color:var(--verde);color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tab.on{color:#16201A}}
+.q{display:flex;flex-direction:column;gap:12px}
+.tk{display:grid;grid-template-columns:1fr auto;gap:14px 22px;align-items:center;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--line);border-radius:16px;padding:18px 22px}
+.tk.p-Abierto{border-left-color:var(--vino)}
+.tk.p-Enproceso{border-left-color:var(--matcha)}
+.tk.p-Resuelto,.tk.p-Cerrado{opacity:.82}
+.tid{font-family:ui-monospace,Menlo,monospace;font-size:13px;color:var(--vino);font-weight:700;letter-spacing:.04em}
+.tt{font-size:17px;font-weight:600;color:var(--ink);margin:2px 0 4px}
+.td{color:var(--muted);font-size:14px;margin-bottom:8px}
+.meta{display:flex;gap:18px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+.rt{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.bd{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.b{display:inline-block;border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:700;letter-spacing:.03em;white-space:nowrap}
+.pr-Alta{background:#8E2440;color:#fff}
+.pr-Media{background:#B9884A;color:#fff}
+.pr-Baja{background:#5F7A55;color:#fff}
+.es-Abierto{background:var(--tint);color:var(--vino);border:1.5px solid var(--vino)}
+.es-Enproceso{background:var(--salvia);color:var(--verde)}
+.es-Resuelto{background:var(--verde);color:#fff}
+.es-Cerrado{background:var(--line);color:var(--muted)}
+.niv{background:var(--bg2);color:var(--ink);font-weight:600}
+.empty{text-align:center;color:var(--muted);padding:40px}
+/* Detalle */
+.back{background:none;border:0;color:var(--vino);font-size:15px;padding:0;margin-bottom:14px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .back{color:#F2B9C8}}
+.dg{display:grid;grid-template-columns:1.7fr 1fr;gap:22px;align-items:start}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:16px 24px;margin-top:18px}
+.info label,.fld label{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+.full{grid-column:1/-1}
+.desc{background:var(--bg2);border-radius:12px;padding:14px 16px;line-height:1.55;font-size:15px}
+.dh{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.dh h1{font-size:26px;margin-top:4px}
+.tl{list-style:none;margin:0;padding:0 0 0 22px;border-left:2px solid var(--matcha)}
+.tl li{position:relative;padding:0 0 22px 18px}
+.tl li:last-child{padding-bottom:0}
+.tl li::before{content:"";position:absolute;left:-30px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--vino);border:3px solid var(--card)}
+.tl .h{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--muted);margin-bottom:5px}
+.tl .h b{color:var(--ink);font-size:14px}
+.tipo{background:var(--salvia);color:var(--verde);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
+.tl p{margin:0;line-height:1.55;font-size:15px}
+.acc{position:sticky;top:0;display:flex;flex-direction:column;gap:10px}
+.acc .btn{width:100%;text-align:left;display:flex;align-items:center;justify-content:space-between}
+/* Modal */
+.modal{position:fixed;inset:0;background:rgba(30,20,20,.55);display:none;align-items:center;justify-content:center;z-index:20;padding:20px}
+.modal.on{display:flex}
+.mb{background:var(--card);border-radius:20px;padding:28px;max-width:520px;width:100%;max-height:90vh;overflow:auto}
+.mb h3{margin:0 0 6px;color:var(--verde);font-size:22px}
+.mb .lead{color:var(--muted);margin:0 0 18px;font-size:14px}
+.mb .ft{display:flex;gap:10px;justify-content:flex-end;margin-top:22px}
+.seg{display:flex;gap:8px}
+.seg label{flex:1;text-align:center;border:1.5px solid var(--line);border-radius:12px;padding:12px 6px;cursor:pointer;font-weight:600;font-size:15px;text-transform:none;letter-spacing:0;color:var(--ink);margin:0}
+.seg input{display:none}
+.seg input:checked+span{color:var(--vino)}
+.seg label:has(input:checked){border-color:var(--vino);background:var(--tint)}
+.cur{font-size:14px;color:var(--muted);margin-bottom:14px}
+textarea,select,.fld input{width:100%;font:inherit;padding:11px 14px;border-radius:10px;border:1.5px solid var(--matcha);background:var(--card);color:var(--ink)}
+textarea{min-height:130px;resize:vertical}
+textarea:focus,select:focus,.fld input:focus{outline:2px solid var(--vino);outline-offset:1px}
+.ref{max-height:150px;overflow:auto;background:var(--bg2);border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:13.5px;line-height:1.5}
+.ref div{padding:4px 0;border-bottom:1px solid var(--line)}
+.ref div:last-child{border:0}
+.lv{display:flex;align-items:center;gap:12px;margin:6px 0 14px;flex-wrap:wrap}
+.lv .arr{color:var(--vino);font-size:22px}
+.lv .b{font-size:14px;padding:8px 14px}
+.warn{background:var(--tint);border:1.5px solid var(--vino);border-radius:12px;padding:12px 14px;font-size:14px;margin-bottom:12px}
+.chk{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:14px;line-height:1.4}
+.chk input{width:auto;margin-top:3px}
+.lbl2{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px}
+.toast{position:fixed;bottom:calc(24px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%) translateY(30px);background:var(--verde);color:#fff;padding:12px 22px;border-radius:12px;opacity:0;transition:.3s;z-index:30;pointer-events:none;font-size:14px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .toast{color:#16201A}}
+.toast.on{opacity:1;transform:translateX(-50%)}
+/* Perfil */
+.pg{display:grid;grid-template-columns:1fr 1fr;gap:18px 28px}
+.fld .val{padding:11px 14px;border-radius:10px;background:var(--bg2);min-height:44px}
+.fld.ro .val{color:var(--muted)}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+.sec2{grid-column:1/-1;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--vino);font-weight:700;margin-top:6px}
+.acts{display:none;gap:12px;margin-top:26px;justify-content:flex-end}
+.edit .acts{display:flex}
+.edit #mod{display:none}
+@media (max-width:860px){.dg,.two,.pg{grid-template-columns:1fr}.tk{grid-template-columns:1fr}.rt{align-items:flex-start}.bd{justify-content:flex-start}.side{width:72px}.side .lbl{display:none}.side .nav{justify-content:center;padding:13px 0}.side .tog{display:none}.uid{display:none}.acc{position:static}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg viewBox="0 0 48 48" fill="none" stroke="#A8B89A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="12" r="5"/><path d="M17 8l3 2M31 8l-3 2M24 3v3"/><path d="M24 17v11M16 22h16"/><path d="M6 36c4 4 8 4 12 0s8-4 12 0 8 4 12 0"/><path d="M14 31c0-3 4-3 4 0s-4 3-4 0" stroke="#E7A9B8"/><path d="M30 31c0-3 4-3 4 0s-4 3-4 0" stroke="#E7A9B8"/></svg>
+    <span>ChibchaWeb</span>
+  </div>
+  <div class="user">
+    <div class="uid">Soporte técnico<b>EMP-0217 · Laura Gómez</b></div>
+    <button class="av" id="avb" aria-label="Menú de usuario">LG</button>
+    <div class="menu" id="menu"><button data-go="perfil">Perfil</button><button>Cerrar sesión</button></div>
+  </div>
+</header>
+<div class="wrap">
+  <nav class="side" id="side" aria-label="Navegación">
+    <button class="tog" id="tog" aria-label="Contraer barra lateral"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <div style="height:26px"></div>
+    <button class="nav act" data-go="inicio" title="Inicio"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span class="lbl">Inicio</span></button>
+    <button class="nav" data-go="perfil" title="Perfil"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg><span class="lbl">Perfil</span></button>
+    <button class="nav" data-go="tickets" title="Tickets"><svg viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 6v12" stroke-dasharray="2 3"/></svg><span class="lbl">Tickets</span></button>
+  </nav>
+  <main class="bg-a" id="main">
+    <svg class="wm" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M50 50m0-3a3 3 0 1 1-3 3 7 7 0 1 1 7 7 12 12 0 1 1-12-12 18 18 0 1 1 18 18 24 24 0 1 1-24-24 30 30 0 1 1 30 30"/></svg>
+
+    <section class="view on" id="v-inicio">
+      <h1>Inicio</h1>
+      <p class="sub">Bienvenida al módulo de Soporte Técnico.</p>
+      <div class="hero">
+        <div class="hav">LG</div>
+        <div><h2>Laura Gómez</h2><p>Empleada de soporte técnico · EMP-0217</p><span class="chip">Soporte Técnico</span></div>
+      </div>
+      <div class="two">
+        <button class="go" data-go="perfil"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg><b>Perfil</b><span>Consulte sus datos personales y laborales.</span></button>
+        <button class="go" data-go="tickets"><svg viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 6v12" stroke-dasharray="2 3"/></svg><b>Tickets</b><span>Atienda los tickets asignados a su nivel de servicio.</span></button>
+      </div>
+    </section>
+
+    <section class="view" id="v-tickets">
+      <h1>Tickets</h1>
+      <p class="sub">Cola de tickets asignados a su nivel de servicio: Soporte Técnico.</p>
+      <div class="tabs" id="tabs"></div>
+      <div class="q" id="queue"></div>
+    </section>
+
+    <section class="view" id="v-detalle"></section>
+
+    <section class="view" id="v-perfil">
+      <div class="head">
+        <div><h1>Perfil</h1><p class="sub" style="margin:0">Sus datos personales y laborales.</p></div>
+        <button class="btn" id="mod">Modificar datos básicos</button>
+      </div>
+      <article class="card" id="pcard">
+        <div class="pg">
+          <div class="sec2">Datos personales</div>
+          <div class="fld" data-k="nom"><label>Nombres</label><div class="val">Laura Marcela</div></div>
+          <div class="fld" data-k="ape"><label>Apellidos</label><div class="val">Gómez Ortiz</div></div>
+          <div class="fld ro"><label>Tipo de documento</label><div class="val">Cédula de ciudadanía</div></div>
+          <div class="fld ro"><label>Número de documento</label><div class="val">1.019.884.302</div></div>
+          <div class="fld" data-k="tel"><label>Teléfono</label><div class="val">+57 312 555 0178</div></div>
+          <div class="fld" data-k="ciu"><label>Ciudad</label><div class="val">Bogotá</div></div>
+          <div class="fld" data-k="dir" style="grid-column:1/-1"><label>Dirección</label><div class="val">Calle 63 #24-15</div></div>
+          <div class="sec2">Datos laborales</div>
+          <div class="fld ro"><label>Identificador de empleado</label><div class="val">EMP-0217</div></div>
+          <div class="fld ro"><label>Correo institucional</label><div class="val">laura.gomez@chibchaweb.co</div></div>
+          <div class="fld ro"><label>Cargo</label><div class="val">Soporte técnico</div></div>
+          <div class="fld ro"><label>Nivel de servicio asignado</label><div class="val">Soporte Técnico</div></div>
+          <div class="fld ro"><label>Fecha de ingreso</label><div class="val">03/02/2025</div></div>
+          <div class="fld ro"><label>Estado</label><div class="val">Activo</div></div>
+        </div>
+        <div class="acts"><button class="btn sec" id="can">Cancelar</button><button class="btn" id="sav">Guardar cambios</button></div>
+      </article>
+    </section>
+  </main>
+</div>
+<div class="modal" id="modal"><div class="mb" id="mb"></div></div>
+<div class="toast" id="toast"></div>
+
+</body>
+</html>

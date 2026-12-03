@@ -201,3 +201,73 @@ footer a:hover { text-decoration: underline; }
   .auth-brand { color: #f6efe4; }
   .form-message.error { color: #ffdce3; background: #512c35; }
 }
+
+/* React content mounted into the supplied presentation templates. */
+.reference-template { min-width: 0; }
+.reference-template img, .reference-template svg { max-width: 100%; }
+.reference-template input, .reference-template select, .reference-template textarea, .reference-template button { max-width: 100%; }
+.reference-template :where(h1,h2,h3,p,span,strong,small,dt,dd,label,button) { overflow-wrap: anywhere; }
+.reference-template.role-shell { display: flex; flex-direction: column; width: 100%; min-height: 100vh; overflow: hidden; background: var(--marfil, #fffcf7); color: var(--ink, #2b2b27); font-family: Georgia, "Times New Roman", serif; }
+.reference-template.role-shell > .wrap { width: 100%; max-width: none; min-width: 0; margin: 0; padding: 0; }
+.reference-template.role-shell .view { width: 100%; min-width: 0; box-sizing: border-box; }
+.reference-template.role-shell .main { flex: 1 1 0%; min-width: 0; }
+.reference-template.public-shell { width: 100%; min-height: 100vh; overflow-x: hidden; font-family: Georgia, "Times New Roman", serif; }
+.react-domain-form-slot { margin-top: 18px; }
+.react-domain-form .two,
+.react-profile-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.react-domain-form .hint { margin: 12px 0; }
+.react-domain-form .fb { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+.react-data-list { display: grid; gap: 10px; margin-top: 14px; }
+.react-data-row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 18px; border: 1px solid var(--line, #9fb092); border-radius: 10px; padding: 13px 16px; }
+.react-data-row span { color: var(--ink2, #40544a); }
+.react-profile-grid { padding: 12px 0; }
+.reference-template .error { color: #9f2339; }
+.admin-ticket-module { width: min(100%, 980px); min-width: 0; margin: 0 auto; padding: clamp(16px, 3vw, 32px); border: 1px solid var(--line, #9fb092); border-radius: 18px; background: var(--card, #fff); color: var(--ink, #2b2b27); }
+.admin-ticket-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 20px; }
+.admin-ticket-heading h1, .admin-ticket-detail h1 { margin: 0 0 8px; font-size: clamp(24px, 3vw, 34px); overflow-wrap: anywhere; }
+.admin-ticket-heading p { margin: 0; color: var(--muted, #6b6f63); }
+.admin-ticket-heading > span, .admin-ticket-meta > span { flex: 0 0 auto; border: 1px solid var(--line, #9fb092); border-radius: 999px; padding: 5px 10px; }
+.admin-ticket-list { display: grid; gap: 12px; }
+.admin-ticket-row { display: flex; justify-content: space-between; align-items: center; gap: 18px; min-width: 0; padding: 16px; border: 1px solid var(--line, #9fb092); border-left: 5px solid var(--vino, #6b1f36); border-radius: 12px; }
+.admin-ticket-copy { min-width: 0; }
+.admin-ticket-copy h2 { margin: 6px 0; font-size: 19px; overflow-wrap: anywhere; }
+.admin-ticket-copy p { margin: 0; color: var(--muted, #6b6f63); overflow-wrap: anywhere; }
+.admin-ticket-id { color: var(--muted, #6b6f63); font: 600 12px/1.4 system-ui, sans-serif; overflow-wrap: anywhere; }
+.admin-ticket-meta { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 8px; }
+.admin-ticket-action, .admin-ticket-back { min-height: 40px; border: 1px solid var(--vino, #6b1f36); border-radius: 9px; padding: 8px 12px; color: var(--vino, #6b1f36); background: transparent; font: 600 14px/1.3 system-ui, sans-serif; }
+.admin-ticket-action:hover, .admin-ticket-back:hover { color: #fff; background: var(--vino, #6b1f36); }
+.admin-ticket-detail > p { overflow-wrap: anywhere; }
+.admin-ticket-detail dl { display: grid; grid-template-columns: minmax(120px, .4fr) minmax(0, 1fr); gap: 8px 14px; margin: 22px 0; }
+.admin-ticket-detail dt { font-weight: 700; }
+.admin-ticket-detail dd { min-width: 0; margin: 0; overflow-wrap: anywhere; }
+.admin-ticket-history { margin: 12px 0; padding: 12px 14px; border-left: 3px solid var(--matcha, #a8b89a); background: var(--bg2, #f4f4f4); }
+.admin-ticket-history p { margin: 6px 0; overflow-wrap: anywhere; }
+.admin-ticket-history small { color: var(--muted, #6b6f63); }
+.admin-ticket-empty, .admin-ticket-error { overflow-wrap: anywhere; }
+.admin-users-embedded { min-height: 0; background: transparent; }
+.admin-users-embedded > .admin-header { display: none; }
+.admin-users-embedded > .admin-main { width: 100%; max-width: 100%; margin: 0; padding: 18px clamp(12px, 2vw, 24px) 30px; }
+.admin-users-embedded .admin-title h1, .admin-users-embedded .admin-title p { overflow-wrap: anywhere; }
+.admin-users-embedded .admin-layout { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
+.admin-users-embedded .admin-detail, .admin-users-embedded .admin-list { min-width: 0; }
+.admin-users-embedded .user-row { gap: 8px; }
+.admin-users-embedded .user-row-main, .admin-users-embedded .user-row-meta { min-width: 0; overflow-wrap: anywhere; }
+@media(max-width:650px) { .react-domain-form .two, .react-profile-grid { grid-template-columns: 1fr; } }
+@media(max-width:700px) {
+  .reference-template.role-shell { min-height: 100svh; }
+  .reference-template.role-shell > .wrap { align-items: stretch; }
+  .reference-template.role-shell .side { width: 58px; min-width: 58px; padding-right: 6px; padding-left: 6px; }
+  .reference-template.role-shell .main { width: calc(100% - 58px); min-width: 0; padding: 18px 12px 28px; }
+  .reference-template.role-shell .view { width: 100%; max-width: 100%; }
+  .admin-ticket-heading, .admin-ticket-row { align-items: stretch; flex-direction: column; }
+  .admin-ticket-meta { justify-content: flex-start; }
+  .admin-ticket-detail dl { grid-template-columns: 1fr; gap: 3px; }
+  .admin-ticket-detail dd { margin-bottom: 8px; }
+  .admin-users-embedded .admin-layout { grid-template-columns: minmax(0, 1fr); }
+  .admin-users-embedded .admin-form-grid { grid-template-columns: minmax(0, 1fr); }
+  .reference-template.role-shell .hero { align-items: flex-start; flex-direction: column; }
+  .reference-template.role-shell .rt { align-items: flex-start; }
+  .reference-template.role-shell .rt .bd { justify-content: flex-start; }
+  .react-domain-form .fb { align-items: stretch; flex-direction: column-reverse; }
+  .react-domain-form .fb button { width: 100%; }
+}
