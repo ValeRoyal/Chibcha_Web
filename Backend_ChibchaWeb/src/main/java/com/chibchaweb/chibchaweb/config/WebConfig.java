@@ -10,6 +10,7 @@ public class WebConfig implements WebMvcConfigurer {
     public WebConfig(ControlAccesoInterceptor controlAcceso) { this.controlAcceso = controlAcceso; }
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
+
         registry.addInterceptor(controlAcceso).addPathPatterns("/api/**");
     }
 }

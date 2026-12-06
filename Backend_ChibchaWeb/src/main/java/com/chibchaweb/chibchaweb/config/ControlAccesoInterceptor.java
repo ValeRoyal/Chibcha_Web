@@ -1,6 +1,5 @@
 package com.chibchaweb.chibchaweb.config;
 
-import com.chibchaweb.chibchaweb.access.ModuloRequerido;
 import com.chibchaweb.chibchaweb.model.actores.Usuario;
 import com.chibchaweb.chibchaweb.model.enums.EstadoUsuario;
 import com.chibchaweb.chibchaweb.repository.UsuarioRepository;

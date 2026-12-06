@@ -53,7 +53,7 @@ public class Dominio {
     private Cliente cliente;
 
     @Setter
-    @OneToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_tarjeta")
     private Tarjeta tarjetaAsociada;
 

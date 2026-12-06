@@ -14,10 +14,13 @@ public interface UsuarioRepository extends JpaRepository<Usuario, UUID> {
     boolean existsByCorreoIgnoreCase(String correo);
     boolean existsByIdentificacion(String identificacion);
 
-    @Query("select u from Usuario u where :termino is null "
-            + "or lower(u.nombre) like lower(concat('%', :termino, '%')) "
+    java.util.List<Usuario> findAllByOrderByFechaRegistroDesc();
+
+    @Query("select u from Usuario u where lower(u.nombre) like lower(concat('%', :termino, '%')) "
             + "or lower(u.apellidos) like lower(concat('%', :termino, '%')) "
             + "or lower(u.correo) like lower(concat('%', :termino, '%')) "
-            + "or lower(u.identificacion) like lower(concat('%', :termino, '%'))")
+            + "or lower(u.identificacion) like lower(concat('%', :termino, '%')) "
+            + "or lower(coalesce(u.telefono, '')) like lower(concat('%', :termino, '%')) "
+            + "order by u.fechaRegistro desc")
     java.util.List<Usuario> buscar(@Param("termino") String termino);
 }

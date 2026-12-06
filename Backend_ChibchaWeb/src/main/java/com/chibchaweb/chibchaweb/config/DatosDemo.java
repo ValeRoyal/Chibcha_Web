@@ -1,6 +1,7 @@
 package com.chibchaweb.chibchaweb.config;
 
-import com.chibchaweb.chibchaweb.access.CodificadorContrasenias;
+import com.chibchaweb.chibchaweb.service.CodificadorContrasenias;
+
 import com.chibchaweb.chibchaweb.model.*;
 import com.chibchaweb.chibchaweb.model.actores.*;
 import com.chibchaweb.chibchaweb.model.enums.*;
@@ -21,6 +22,9 @@ import java.util.Locale;
 @ConditionalOnProperty(name = "app.demo-data.enabled", havingValue = "true")
 public class DatosDemo {
     public static final String CLAVE_DEMO = "ChibchaDemo2026!";
+
+
+    //Apliarlo al script para la población de la db
 
     @Bean
     @Order(2)
