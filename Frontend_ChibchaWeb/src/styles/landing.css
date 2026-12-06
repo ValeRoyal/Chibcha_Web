@@ -155,6 +155,17 @@
   background: var(--salvia);
 }
 
+.landing-app nav a.cta.secondary {
+  background: transparent;
+  color: #F6EFE4;
+  border: 1px solid rgba(246, 239, 228, 0.55);
+  padding: 8px 12px;
+}
+
+.landing-app nav a.cta.secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
 .landing-app .hero {
   background: linear-gradient(135deg, var(--cafe), var(--vino));
   color: #F6EFE4;

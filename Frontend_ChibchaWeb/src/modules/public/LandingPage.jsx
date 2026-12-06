@@ -153,9 +153,21 @@ export function LandingPage({
                 Ir a mi panel
               </a>
             ) : (
-              <a className="cta" href="#login" onClick={(e) => goPanel(e, 'login')}>
-                Iniciar sesión
-              </a>
+              <>
+                <a className="cta" href="#login" onClick={(e) => goPanel(e, 'login')}>
+                  Iniciar sesión
+                </a>
+                <a className="cta" href="#registro" onClick={(e) => goPanel(e, 'registro')}>
+                  Registrarse
+                </a>
+                <a
+                  className="cta secondary"
+                  href="#recuperar"
+                  onClick={(e) => goPanel(e, 'recuperar')}
+                >
+                  Recuperar contraseña
+                </a>
+              </>
             )}
           </nav>
         </div>
