@@ -74,42 +74,46 @@
 }
 
 .landing-app header .w {
+  max-width: 1240px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   min-height: 64px;
-  gap: 12px;
+  gap: 16px;
 }
 
 .landing-app .brand {
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 21px;
+  font-size: 20px;
   text-decoration: none;
   color: #F6EFE4;
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .landing-app .brand svg {
-  width: 36px;
-  height: 36px;
+  width: 34px;
+  height: 34px;
 }
 
 .landing-app nav {
   display: flex;
   align-items: center;
   gap: 6px;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   justify-content: flex-end;
+  min-width: 0;
 }
 
 .landing-app nav a {
   text-decoration: none;
   color: #E3D6C4;
-  font-size: 15px;
-  padding: 8px 10px;
+  font-size: 14px;
+  padding: 7px 10px;
   border-radius: 8px;
+  white-space: nowrap;
 }
 
 .landing-app nav a:hover {
@@ -148,7 +152,8 @@
   background: var(--matcha);
   color: var(--verde);
   font-weight: 700;
-  padding: 9px 18px;
+  padding: 8px 14px;
+  flex-shrink: 0;
 }
 
 .landing-app nav a.cta:hover {
@@ -159,7 +164,24 @@
   background: transparent;
   color: #F6EFE4;
   border: 1px solid rgba(246, 239, 228, 0.55);
-  padding: 8px 12px;
+  padding: 7px 12px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 1080px) {
+  .landing-app header .w {
+    flex-wrap: wrap;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    row-gap: 10px;
+  }
+
+  .landing-app nav {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 8px;
+  }
 }
 
 .landing-app nav a.cta.secondary:hover {

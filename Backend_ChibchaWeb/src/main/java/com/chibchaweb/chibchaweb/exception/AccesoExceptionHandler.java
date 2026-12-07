@@ -64,4 +64,9 @@ public class AccesoExceptionHandler {
     ResponseEntity<Map<String, String>> solicitudInvalida(IllegalArgumentException error) {
         return ResponseEntity.badRequest().body(Map.of("mensaje", error.getMessage()));
     }
+
+    @ExceptionHandler(LimiteRegistroExcedidoException.class)
+    ResponseEntity<Map<String, String>> limiteRegistroExcedido(LimiteRegistroExcedidoException error) {
+        return ResponseEntity.status(HttpStatus.TOO_MANY_REQUESTS).body(Map.of("mensaje", error.getMessage()));
+    }
 }

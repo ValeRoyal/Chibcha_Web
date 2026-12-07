@@ -322,6 +322,9 @@
 .cliente-app .band > *,
 .cliente-app .body > * {
   max-width: 1120px;
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
   position: relative;
   z-index: 1;
 }
@@ -697,6 +700,9 @@
   padding: 32px;
   color: var(--ink2);
   max-width: 520px;
+  width: 100%;
+  margin: 0 auto;
+  text-align: center;
   background: var(--ivory);
 }
 
@@ -1295,6 +1301,8 @@
 
 .cliente-app .fw {
   max-width: 900px;
+  width: 100%;
+  margin: 0 auto;
 }
 
 .cliente-app .fs {

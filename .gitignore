@@ -3,3 +3,5 @@ ChibchaWeb/dist/
 .idea/
 .env
 Backend_ChibchaWeb/target/
+xml-solicitudes/
+Backend_ChibchaWeb/xml-solicitudes/

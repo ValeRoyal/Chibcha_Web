@@ -29,7 +29,7 @@ Todas las cuentas demo usan la contraseña `ChibchaDemo2026!`:
 | Rol | Correo |
 |---|---|
 | Administrador (permisos de todos los módulos) | `admin.demo@chibchaweb.local` |
-| Cliente | `cliente.demo@chibchaweb.local` |
+| Cliente | `valearpawork5@gmail.com` |
 | Distribuidor | `distribuidor.demo@chibchaweb.local` |
 | Analista de dominios | `analista.dominios.demo@chibchaweb.local` |
 | Analista de distribuidores | `analista.distribuidores.demo@chibchaweb.local` |
@@ -43,8 +43,13 @@ No se implementa una migración de datos ni se importan usuarios del sistema ant
 
 Requisitos: JDK 21, Node.js/npm y Docker Desktop para levantar PostgreSQL con Compose.
 
-1. En la raíz del repositorio, crea `.env` copiando `.env`. Puedes usar el valor de ejemplo para una base local desechable; no lo reutilices fuera de desarrollo.
-2. Inicia PostgreSQL:
+1. Abre PowerShell en la raíz del repositorio y define la clave local que usará PostgreSQL. Usa la misma clave al configurar el backend:
+
+   ```powershell
+   $env:DB_PASSWORD = "ChibchaLocal2026"
+   ```
+
+2. Inicia PostgreSQL desde esa misma ventana:
 
    ```powershell
    docker compose up -d postgres
@@ -52,14 +57,20 @@ Requisitos: JDK 21, Node.js/npm y Docker Desktop para levantar PostgreSQL con Co
 
    Compose crea la base `CHIBCHAWEB` en `localhost:5432` y conserva sus datos en el volumen `chibchaweb_data`.
 
-3. Abre otra ventana de PowerShell en la raíz y configura el entorno del backend para que coincida con `.env`:
+3. Abre otra ventana de PowerShell en la raíz y configura el entorno del backend. `DB_PASSWORD` debe coincidir con la que usaste al iniciar PostgreSQL:
 
    ```powershell
    $env:DB_URL = "jdbc:postgresql://localhost:5432/CHIBCHAWEB"
    $env:DB_USERNAME = "postgres"
    $env:DB_PASSWORD = "ChibchaLocal2026"
    $env:DEMO_DATA_ENABLED = "true"
-   $env:MAIL_FROM = "valearpa1417@gmail.com"
+   $env:MAIL_FROM = "valearpa1403@gmail.com"
+   $env:MAIL_HOST = "smtp.gmail.com"
+   $env:MAIL_PORT = "587"
+   $env:MAIL_USERNAME = "valearpa1403@gmail.com"
+   $env:MAIL_SMTP_AUTH = "true"
+   $env:MAIL_SMTP_STARTTLS = "true"
+   $env:MAIL_PASSWORD = "<App Password de Gmail>"
    ```
 
 4. En esa terminal, entra a la carpeta del backend y arranca Spring Boot:
@@ -85,18 +96,19 @@ En PowerShell con políticas que impiden `npm.ps1`, usa `npm.cmd install` y `npm
 
 ## Correo de recuperación
 
-El origen predeterminado es `valearpa1417@gmail.com`; el destinatario es el correo ingresado por la cuenta. Para Gmail configura las variables del proceso backend con un App Password de Google (no la contraseña habitual):
+El origen predeterminado es `valearpa1403@gmail.com`; el destinatario de la cuenta cliente demo es `valearpawork5@gmail.com`. El sembrador actualiza el correo y el nombre de esa cuenta en la base existente al iniciar el backend, preservando sus relaciones y contraseña. Gmail requiere SMTP autenticado. Configura las variables en PowerShell **en la misma ventana desde la que iniciarás el backend**. Usa un App Password de Google (no la contraseña habitual):
 
 ```powershell
 $env:MAIL_HOST = "smtp.gmail.com"
 $env:MAIL_PORT = "587"
-$env:MAIL_USERNAME = "valearpa1417@gmail.com"
+$env:MAIL_USERNAME = "valearpa1403@gmail.com"
+$env:MAIL_FROM = "valearpa1403@gmail.com"
 $env:MAIL_PASSWORD = "<App Password de Gmail>"
 $env:MAIL_SMTP_AUTH = "true"
 $env:MAIL_SMTP_STARTTLS = "true"
 ```
 
-Sin credenciales SMTP válidas, el resto del sistema funciona, pero los correos de recuperación no se envían. El proyecto no incluye ni guarda una contraseña de correo.
+Activa la verificación en dos pasos de esa cuenta de Google y crea el App Password desde la configuración de seguridad de Google. Reemplaza el texto entre `< >` en tu equipo; no guardes esa clave en el código ni la compartas. Después ejecuta `cd .\\Backend_ChibchaWeb` y `.\mvnw.cmd spring-boot:run` desde esa misma ventana. Si cierras la ventana, tendrás que volver a definir las variables antes de iniciar el backend. El proyecto no guarda la clave SMTP. Sin credenciales válidas, el backend arranca, pero no se enviarán los correos.
 
 ## Patrones de diseño
 

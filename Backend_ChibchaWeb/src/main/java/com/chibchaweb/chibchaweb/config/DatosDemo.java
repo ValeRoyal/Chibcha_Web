@@ -17,6 +17,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.YearMonth;
 import java.util.Locale;
+import java.util.Optional;
 
 @Configuration
 @ConditionalOnProperty(name = "app.demo-data.enabled", havingValue = "true")
@@ -37,16 +38,14 @@ public class DatosDemo {
                                       TokenRecuperacionRepository tokens,
                                       CodificadorContrasenias codificador) {
         return args -> {
-            if (dominios.findByNombreIgnoreCase("tienda-demo.example").isPresent()) return;
             Rol rolCliente = roles.findByNombreIgnoreCase("CLIENTE").orElseThrow();
+            Cliente cliente = prepararClienteDemo(usuarios, rolCliente, codificador);
+            if (dominios.findByNombreIgnoreCase("tienda-demo.example").isPresent()) return;
             Rol rolDistribuidor = roles.findByNombreIgnoreCase("DISTRIBUIDOR").orElseThrow();
             Rol rolAnalistaDominios = roles.findByNombreIgnoreCase("ANALISTA_DE_DOMINIOS").orElseThrow();
             Rol rolAnalistaDistribuidores = roles.findByNombreIgnoreCase("ANALISTA_DE_DISTRIBUIDORES").orElseThrow();
             Rol rolAdministrador = roles.findByNombreIgnoreCase("ADMINISTRADOR_DE_USUARIOS").orElseThrow();
             Rol rolSoporte = roles.findByNombreIgnoreCase("SOPORTE_TECNICO").orElseThrow();
-            Cliente cliente = obtenerUsuario(usuarios, "cliente.demo@chibchaweb.local", Cliente.class, rolCliente,
-                    () -> new Cliente("Sofía", "Rojas", "DEMO-CLI-001", "cliente.demo@chibchaweb.local",
-                            codificador.codificar(CLAVE_DEMO), 170, "Bogotá", "Calle 12 # 34-56", "3001234567", rolCliente));
             Distribuidor distribuidor = obtenerUsuario(usuarios, "distribuidor.demo@chibchaweb.local", Distribuidor.class, rolDistribuidor,
                     () -> new Distribuidor("Carlos", "Ramírez", "DEMO-DIS-001", "distribuidor.demo@chibchaweb.local",
                             codificador.codificar(CLAVE_DEMO), 170, "Tunja", "Carrera 9 # 10-20", "3101234567", rolDistribuidor));
@@ -140,5 +139,19 @@ public class DatosDemo {
         T usuario = usuarios.findByCorreoIgnoreCase(correo).map(tipo::cast).orElseGet(nuevo);
         usuario.setRol(rol);
         return tipo.cast(usuarios.save(usuario));
+    }
+
+    private Cliente prepararClienteDemo(UsuarioRepository usuarios, Rol rolCliente,
+                                         CodificadorContrasenias codificador) {
+        Optional<Usuario> existente = usuarios.findByCorreoIgnoreCase("valearpawork5@gmail.com")
+                .or(() -> usuarios.findByCorreoIgnoreCase("cliente.demo@chibchaweb.local"));
+        Cliente cliente = existente.map(Cliente.class::cast).orElseGet(() -> new Cliente(
+                "Valeria", "Aguilar", "DEMO-CLI-001", "valearpawork5@gmail.com",
+                codificador.codificar(CLAVE_DEMO), 170, "Bogotá", "Calle 12 # 34-56", "3001234567", rolCliente));
+        cliente.setNombre("Valeria");
+        cliente.setApellidos("Aguilar");
+        cliente.setCorreo("valearpawork5@gmail.com");
+        cliente.setRol(rolCliente);
+        return usuarios.save(cliente);
     }
 }
